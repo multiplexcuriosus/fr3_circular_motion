@@ -1,0 +1,26 @@
+panda_circular_ik:
+  ros__parameters:
+
+    # initial robot state
+    startup_mode: "presentation"
+    presentation_joint_pose: [0.0, 0.0, 0.0, 1.5, 0.0, 3.14, 0.0]
+
+    # trajectory
+    radius: 0.03
+    omega: 2.0
+
+    # optional override (comment out to auto-center)
+    # center: [0.45, 0.0, 0.45]
+
+    # IK tuning
+    ik_eps: 1e-4
+    ik_max_iter: 5
+    ik_damping: 1e-3
+    ik_step_scale: 0.3
+    max_delta_q_norm: 0.05
+
+    # control loop
+    loop_hz: 50.0
+
+    ee_frame: "fr3_hand_tcp"
+    command_topic: "/fr3/joint_commands"
