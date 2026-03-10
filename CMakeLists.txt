@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
 
 find_package(Eigen3 REQUIRED)
 find_package(pinocchio REQUIRED)
@@ -21,6 +22,7 @@ target_link_libraries(fr3_circular_motion_node pinocchio::pinocchio)
 ament_target_dependencies(fr3_circular_motion_node
   rclcpp
   sensor_msgs
+  std_srvs
   ament_index_cpp
   visualization_msgs
 )
@@ -36,7 +38,7 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-install(DIRECTORY config
+install(DIRECTORY config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
